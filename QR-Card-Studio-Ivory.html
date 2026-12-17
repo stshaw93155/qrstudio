@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174d40"><title>QR Card Studio · Cardpress</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#1b2923;font:16px/1.45 Inter,"Segoe UI",Arial,sans-serif}button,input{font:inherit}button,.drop{cursor:pointer}button{color:inherit}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.drop:has(+input:focus-visible){outline:3px solid #61a88b;outline-offset:3px}.wrap{width:min(1390px,94%);margin:auto}header{background:#fff;border-bottom:1px solid #dce3da}.bar{display:flex;align-items:center;gap:17px;height:65px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1.1px;font-weight:750}.mark{width:33px;height:33px;background:#184c3e;border-radius:8px;padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(-3deg)}.mark i{border:2px solid #e0f4b0;border-radius:1px}.mark i:last-child{background:#e0f4b0}.divider{height:19px;width:1px;background:#d8ded7}.subbrand,.meta,.hint,.intro p,.drop small,.export small{color:#5a6860}.subbrand,.local,.meta{font-size:.85rem}.local{margin-left:auto;display:flex;gap:8px;align-items:center}.local span{width:8px;height:8px;border-radius:50%;background:#398363}.intro,.subhead,.foot,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.intro{padding:31px 0 25px}.intro p,.hint{margin:5px 0 0}.intro h1{font-size:clamp(2rem,3.2vw,3rem);letter-spacing:-.055em;line-height:1.1;margin:0}.tag,.count{background:#e7eedd;color:#37583d;border:1px solid #d1dec4;border-radius:30px;font-size:.8rem;font-weight:600;padding:5px 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,31%);gap:22px;align-items:start;padding-bottom:32px}.left{display:grid;gap:18px;min-width:0}.panel{border:1px solid #d3dcd2;background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 10px #123a2510}h2{font-size:1.08rem;margin:0;letter-spacing:-.035em}.head{padding:16px 20px}.meta{font-family:ui-monospace,monospace;font-size:.78rem}.stage{display:flex;justify-content:center;align-items:center;background-color:#e9ede7;background-image:radial-gradient(#bac5bb 1px,transparent 1px);background-size:14px 14px;min-height:300px;height:clamp(320px,51vh,520px);padding:32px}.artboard{position:relative;box-shadow:0 9px 20px #102d242f;line-height:0;flex:none}.artboard>img{width:100%;height:100%}#qr{position:absolute;cursor:move;touch-action:none;outline:2px solid #56ac81}#code{width:100%;height:100%;object-fit:contain;pointer-events:none}.corner{position:absolute;width:8px;height:8px;border:1px solid #298159;background:#fff}.a,.c{left:-4px}.a,.b{top:-4px}.c,.d{bottom:-4px}.b,.d{right:-4px}.d{padding:0;cursor:nwse-resize;width:12px;height:12px;touch-action:none}.d:after{content:"";position:absolute;inset:-7px}.foot{padding:11px 18px}.filename,.rowname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.filename{font:13px ui-monospace,monospace}.pager{display:flex;gap:10px;align-items:center;flex:none;font:13px ui-monospace,monospace}.pager button{border:1px solid #d2dad3;border-radius:6px;background:#fff;width:30px;height:29px;font:23px/1 Arial}.queue .head{border-bottom:1px solid #e2e8e1}.count{display:inline-block;margin-left:6px;padding:1px 7px}.list{max-height:205px;overflow:auto;padding:6px}.row{display:flex;text-align:left;align-items:center;gap:10px;border:0;background:none;border-radius:7px;padding:9px 12px;width:100%;font-size:.88rem}.row.selected{background:#edf4ea;color:#21513c}.row:hover{background:#f1f5ef}.row img{width:25px;height:25px;background:white;border:1px solid #dbe2d8}.row .type{margin-left:auto;font:12px ui-monospace,monospace;color:#627568}.settings section{padding:20px 22px}.settings section+section{border-top:1px solid #dfe5dc}.title,.fields label,.size{font-weight:600;font-size:.88rem}.title{display:block;margin:15px 0 6px}.drop{display:flex;align-items:center;gap:11px;border:1px dashed #a7b7a7;border-radius:8px;padding:10px;background:#f7f9f5}.drop:hover,.drop.over{border-color:#1f6f4d;background:#edf5ea}.drop>span:nth-child(2){min-width:0}.drop strong,.drop small{display:block}.drop strong{font-size:.9rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.drop small,.export small{font-size:.78rem}.ico{background:#e4eddf;color:#316648;display:grid;place-items:center;width:34px;height:37px;border-radius:7px;font-size:25px;flex:none}.plus{font-size:22px;color:#526958;margin-left:auto}.pick{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.link{border:0;background:none;color:#37684d;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}.hint{font-size:.9rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.fields label>span,.szbox{display:flex;align-items:center;background:#fff;border:1px solid #cbd5cc;border-radius:6px;margin-top:5px;padding:4px 9px;font-weight:400}.fields input,.size input{width:100%;border:0;min-width:0;background:transparent;color:inherit;font:14px/1.8 ui-monospace,monospace}.fields em,.size em{font:12px ui-monospace,monospace;color:#66756b}.size{display:flex;align-items:center;justify-content:space-between}.szbox{width:90px;margin:0}#range{width:100%;margin:14px 0 0;accent-color:#2b654a}.export button{display:flex;align-items:center;justify-content:center;gap:10px;background:#1b5340;color:white;border:0;border-radius:8px;padding:12px;width:100%;font-weight:650}.export button:hover{background:#124230}.export small{display:block;text-align:center;margin-top:7px}.notice{position:fixed;z-index:3;bottom:8px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:#193f32;color:#fff;max-width:min(650px,92vw);width:max-content;box-shadow:0 3px 15px #0002}.empty{padding:8px 14px;color:#627568}.locked{pointer-events:none;opacity:.65}@media(max-width:800px){.layout{grid-template-columns:1fr}.queue{order:1}.stage{height:370px}.intro{padding:24px 0}.settings{grid-row:2}.subbrand,.divider{display:none}}@media(max-width:520px){.stage{height:270px;min-height:220px;padding:20px}.intro{align-items:flex-start;flex-wrap:wrap;gap:8px}.bar{height:55px}.wrap{width:94%}.tag{font-size:.75rem}.settings section{padding:16px}.head,.foot{padding:12px}.foot{gap:5px}.left{gap:10px}.layout{gap:12px}}
+
+.formats{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px}.formats legend{font-size:.84rem;font-weight:600;margin-bottom:5px;padding:0}.formats label{font-size:.9rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer}.formats input{accent-color:#255e46;margin:0}.export .folder{border:1px solid #9eb8a7;background:#f2f7f0;color:#25543e;padding:9px}.export .folder:hover{background:#e7efe3}.destination{font-size:.83rem;color:#4e6053;overflow-wrap:anywhere;margin:6px 0 13px}.destination a{color:#1b5340;font-weight:600}
+
+#folder-help .folder{margin-top:8px}#folder-help small{margin-bottom:12px}
+/* Warm glass studio */
+:root{color-scheme:light;--ink:#292724;--muted:#746d65;--orange:#f37627;--line:#5a463219;--glass:#ffffffa8}
+body{background:#eae3da;color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;background-image:radial-gradient(ellipse at 83% 11%,#fffaf3 0,transparent 37%),radial-gradient(ellipse at 3% 48%,#d6c6b5 0,transparent 46%),linear-gradient(125deg,#f1eae2,#ded6cd);background-attachment:fixed;min-height:100vh}
+body:before{content:'';position:fixed;z-index:-1;width:420px;height:420px;border-radius:50%;right:-160px;top:240px;background:radial-gradient(circle at 35% 30%,#ffb477,#f47b30 60%,#d95719);filter:blur(2px);opacity:.32;pointer-events:none}
+.wrap{width:min(1440px,92%)}header{background:#ffffff3b;border-bottom:1px solid #ffffff80;backdrop-filter:blur(20px)}.bar{height:78px;gap:22px}.brand{font-size:25px;letter-spacing:-1px;font-weight:650}.mark{background:#2a2926;transform:none;border-radius:11px;width:36px;height:36px;padding:8px;box-shadow:0 4px 12px #392b231c}.mark i{border-color:#fff4e5}.mark i:last-child{background:#ff8b45;border-color:#ff8b45}.divider{background:#49403525}.subbrand{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.local{font-size:12px;background:#ffffff79;border:1px solid #ffffffb0;padding:8px 13px;border-radius:30px;color:#58574d}.local span{background:#8c9a70;width:6px;height:6px}
+.intro{padding:38px 0 29px;align-items:flex-end}.eyebrow{display:block;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#8e5a37;margin-bottom:11px;font-weight:650}.intro h1{font-size:clamp(32px,4vw,53px);font-weight:500;letter-spacing:-.065em}.intro p{font-size:14px;color:var(--muted);margin-top:12px}.tag{background:#ffffff6e;border:1px solid #ffffffb8;color:#6a5546;font-weight:500;padding:8px 14px;font-size:11px}.layout{grid-template-columns:minmax(0,1fr) 365px;gap:24px;padding-bottom:48px}.left{gap:20px}.panel{border:1px solid #ffffffb0;background:var(--glass);border-radius:23px;box-shadow:0 14px 45px #64503a0d,inset 0 1px 0 #fff9;backdrop-filter:blur(24px)}.head{padding:20px 23px}h2{font-size:15px;font-weight:600;letter-spacing:-.025em}.preview .head h2:before{content:'';display:inline-block;background:var(--orange);width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:1px}.meta{font-family:inherit;font-size:11px;color:#817569;padding:5px 9px;border:1px solid #7d685416;border-radius:6px;background:#fff6}
+.stage{height:clamp(360px,54vh,620px);padding:40px;background-color:#e9e3dc;background-image:radial-gradient(ellipse at 50% 15%,#ffffffac,transparent 70%),linear-gradient(145deg,#ece7e0,#e1d8ce);border-top:1px solid #ffffff84;border-bottom:1px solid #ffffff84;position:relative;isolation:isolate}.stage:before{content:'';position:absolute;z-index:-1;width:260px;height:260px;max-width:65%;border-radius:50%;background:linear-gradient(140deg,#ffbb8066,#f77b2b55);right:7%;top:12%;filter:blur(35px);pointer-events:none}.artboard{box-shadow:0 22px 40px #4a382a28,0 3px 6px #4a382a0e}.artboard>img{display:block}#qr{outline-color:var(--orange)}.corner{border-color:#f37627}.foot{padding:14px 22px}.filename{font:12px 'Segoe UI',Arial,sans-serif;color:#6c6257}.pager{font:11px 'Segoe UI',Arial,sans-serif;gap:12px;color:#756d63}.pager button{border:1px solid #ffffffc9;background:#ffffff89;border-radius:50%;width:29px;height:29px;color:#40352b}.pager button:hover{background:#fff}.queue .head{border-bottom:1px solid var(--line)}.count{color:#755844;background:#ead8c5;border:0;font:10px 'Segoe UI',Arial,sans-serif;padding:3px 8px}.list{padding:9px;max-height:225px}.row{padding:11px 13px;font-size:12px;border-radius:12px;color:#665d54}.row.selected{background:#ffffffb0;color:#292724;box-shadow:0 2px 8px #56412b06}.row.selected:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);margin-left:8px}.row:hover{background:#ffffff80}.row .type{font:10px 'Segoe UI',Arial,sans-serif;color:#8a7e72}.row img{width:29px;height:29px;border-radius:5px;border-color:#d9cfc3}
+.settings{background:#faf7f2bd;border-radius:23px}.settings section{padding:23px}.settings section+section{border-top:1px solid var(--line)}.settings section>h2,.subhead h2{font-size:16px;font-weight:500}.settings section>h2:before,.subhead h2:before{font-size:9px;color:#9b8772;margin-right:10px;vertical-align:2px;font-weight:600}.settings section:first-child>h2:before{content:'01'}.subhead h2:before{content:'02'}.export>h2:before{content:'03'}.title{font-size:11px;font-weight:500;color:#6b5e51;margin-top:18px;margin-bottom:8px}.drop{background:#ffffff72;border:1px solid #ffffffde;border-radius:13px;padding:12px;gap:10px;box-shadow:0 3px 10px #67503804;transition:background .15s,border-color .15s}.drop:hover,.drop.over{background:#fff7ed;border-color:#f5a16a}.drop strong{font-size:12px;font-weight:500}.drop small{font-size:10px;color:#928272;margin-top:3px}.ico{background:#eadfd2;color:#80684d;border-radius:9px;width:32px;height:34px;font-size:20px}.plus{background:#fff;border-radius:50%;font-size:17px;width:23px;height:23px;display:grid;place-items:center;color:#8b7865;flex:none}.hint{font-size:11px;color:#8b7e70;line-height:1.7;margin-top:9px}.link{font-size:10px;color:#96724e;text-decoration:none;background:#e8ddce80;padding:5px 10px;border-radius:20px}.fields{gap:10px;margin:15px 0}.fields label,.size{font-size:11px;font-weight:500;color:#786754}.fields label>span,.szbox{border:1px solid #ffffffd9;background:#ffffff8a;border-radius:9px;padding:6px 10px}.fields input,.size input{font:12px/1.8 'Segoe UI',Arial,sans-serif;color:#42382f}.fields em,.size em{font:10px 'Segoe UI',Arial,sans-serif;color:#a19587}#range{accent-color:var(--orange);height:4px;margin-top:20px}
+.formats{gap:7px;margin:17px 0 10px}.formats legend{font-size:11px;color:#786754;font-weight:500;margin-bottom:9px}.formats label{position:relative;font-size:10px;line-height:1.5;padding:8px 10px;border-radius:9px;border:1px solid #a38c741e;background:#fff6;color:#7e6e5e;transition:.15s}.formats label:has(input:checked){background:#2c2b28;color:#fff9ef;border-color:#2c2b28;box-shadow:0 3px 8px #44341e12}.formats label:has(input:disabled){opacity:.45;cursor:default}.formats input{width:11px;height:11px;accent-color:#f78b43}.export small{font-size:10px;line-height:1.65;color:#908170;text-align:left;margin-top:8px}.export select,.export input[type=number]{width:100%;border:1px solid #ffffffd9;border-radius:9px;background:#ffffffa8;padding:10px 12px;color:#5d5043;font:11px 'Segoe UI',Arial,sans-serif;min-height:38px}.export .folder{background:#ffffff64;border:1px solid #a38c742d;color:#78634d;font-size:11px;font-weight:500;border-radius:10px;padding:11px;margin-top:10px}.export .folder:hover{background:#fff7ea}.destination{font-size:10px;color:#928170;margin:10px 0 16px}.export #export{background:#2b2a27;border:1px solid #2b2a27;border-radius:13px;padding:15px 12px;font-size:12px;font-weight:500;box-shadow:0 6px 14px #44341e13;transition:.15s}.export #export svg{color:#ff9a57}.export #export:hover{background:#423428;transform:translateY(-1px)}.export #export:disabled{transform:none}.notice{background:#302a24ed;color:#fff3e5;border:1px solid #ffffff24;backdrop-filter:blur(18px);font-size:12px;line-height:1.6;border-radius:14px;bottom:20px;padding:14px 20px}.empty{font-size:12px;color:#928170;padding:15px}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible,.drop:has(+input:focus-visible){outline:3px solid #df8245;outline-offset:3px}
+.studio-note{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-radius:21px;background:#2e2c28;color:#f4e9dc;box-shadow:0 8px 24px #4a382a10}.studio-note strong{display:block;font-size:15px;font-weight:400;letter-spacing:-.03em}.studio-note p{margin:5px 0 0;font-size:11px;color:#b6a99b}.studio-orb{width:41px;height:41px;flex:none;border-radius:50%;background:radial-gradient(circle at 28% 25%,#ffcc9b,#ff8b3e 58%,#e96d22);box-shadow:0 0 28px #f47b2e23}
+@media(min-width:1600px){.layout{grid-template-columns:minmax(0,1fr) 390px}.stage{height:610px}}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 325px;gap:18px}.settings section{padding:18px}.stage{padding:28px}.wrap{width:94%}.intro h1{font-size:41px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.settings{grid-row:2}.stage{height:430px}.intro{padding:27px 0 23px}.intro h1{font-size:38px}.bar{height:66px}.local{font-size:10px}.panel{border-radius:19px}.settings section{padding:22px}.formats label{font-size:12px}.export select,.export input[type=number]{font-size:12px}.studio-note{padding:20px}}
+@media(max-width:520px){.wrap{width:93%}.intro{align-items:flex-start;gap:14px}.intro h1{font-size:35px}.intro p{font-size:12px;max-width:245px;line-height:1.6}.eyebrow{font-size:9px}.tag{font-size:9px;padding:6px 10px}.bar{gap:10px}.brand{font-size:22px}.local{padding:6px 8px;gap:5px;font-size:9px}.stage{height:340px;padding:22px}.head{padding:17px}.meta{font-size:9px}.foot{padding:12px}.filename{font-size:10px;max-width:50%}.settings section{padding:20px}.studio-note p{font-size:10px}.notice{bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cardpress</div><span class="divider"></span><span class="subbrand">Creative workspace</span><span class="local"><span></span> Local processing</span></div></header>
+<main class="wrap"><div class="intro"><div><span class="eyebrow">Your ideas. Every format.</span><h1>QR Card Studio</h1><p>Set the position once. Export a card for every QR code.</p></div><span id="mode" class="tag">Sample project</span></div>
+<div class="layout"><div class="left"><section class="panel preview"><div class="head"><h2>Card preview</h2><span class="meta" id="dimensions">1080 × 630 px</span></div>
+<div class="stage"><div class="artboard" id="board"><img id="art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjYzMCIgdmlld0JveD0iMCAwIDEwODAgNjMwIj4KPGRlZnM+PHBhdHRlcm4gaWQ9InAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEuMiIgZmlsbD0iI2FkZDBhOCIgb3BhY2l0eT0iLjI2Ii8+PC9wYXR0ZXJuPjxjbGlwUGF0aCBpZD0iY3V0Ij48cGF0aCBkPSJNNDY1IDBoNjE1djYzMEg0NjV6Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjYzMCIgZmlsbD0iIzA5M2UzNiIvPjxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjYzMCIgZmlsbD0idXJsKCNwKSIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY3V0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTdkMjliIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii42NyI+CjxwYXRoIGQ9Ik00ODUgLTcwIEM0NDUgMTMwIDU2NSAyMDYgNjcwIDIzOSBTOTQwIDI5MiA3OTQgNDcwIFM2ODcgNjA0IDgwMyA3MzAiLz4KPHBhdGggZD0iTTQ5MyAtNzAgQzQ1MyAxMzAgNTczIDIwNiA2NzggMjM5IFM5NDggMjkyIDgwMiA0NzAgUzY5NSA2MDQgODExIDczMCIvPgo8cGF0aCBkPSJNNTAxIC03MCBDNDYxIDEzMCA1ODEgMjA2IDY4NiAyMzkgUzk1NiAyOTIgODEwIDQ3MCBTNzAzIDYwNCA4MTkgNzMwIi8+CjxwYXRoIGQ9Ik01MDkgLTcwIEM0NjkgMTMwIDU4OSAyMDYgNjk0IDIzOSBTOTY0IDI5MiA4MTggNDcwIFM3MTEgNjA0IDgyNyA3MzAiLz4KPHBhdGggZD0iTTUxNyAtNzAgQzQ3NyAxMzAgNTk3IDIwNiA3MDIgMjM5IFM5NzIgMjkyIDgyNiA0NzAgUzcxOSA2MDQgODM1IDczMCIvPgo8cGF0aCBkPSJNNTI1IC03MCBDNDg1IDEzMCA2MDUgMjA2IDcxMCAyMzkgUzk4MCAyOTIgODM0IDQ3MCBTNzI3IDYwNCA4NDMgNzMwIi8+CjxwYXRoIGQ9Ik01MzMgLTcwIEM0OTMgMTMwIDYxMyAyMDYgNzE4IDIzOSBTOTg4IDI5MiA4NDIgNDcwIFM3MzUgNjA0IDg1MSA3MzAiLz4KPHBhdGggZD0iTTU0MSAtNzAgQzUwMSAxMzAgNjIxIDIwNiA3MjYgMjM5IFM5OTYgMjkyIDg1MCA0NzAgUzc0MyA2MDQgODU5IDczMCIvPgo8cGF0aCBkPSJNNTQ5IC03MCBDNTA5IDEzMCA2MjkgMjA2IDczNCAyMzkgUzEwMDQgMjkyIDg1OCA0NzAgUzc1MSA2MDQgODY3IDczMCIvPgo8cGF0aCBkPSJNNTU3IC03MCBDNTE3IDEzMCA2MzcgMjA2IDc0MiAyMzkgUzEwMTIgMjkyIDg2NiA0NzAgUzc1OSA2MDQgODc1IDczMCIvPgo8cGF0aCBkPSJNNTY1IC03MCBDNTI1IDEzMCA2NDUgMjA2IDc1MCAyMzkgUzEwMjAgMjkyIDg3NCA0NzAgUzc2NyA2MDQgODgzIDczMCIvPgo8cGF0aCBkPSJNNTczIC03MCBDNTMzIDEzMCA2NTMgMjA2IDc1OCAyMzkgUzEwMjggMjkyIDg4MiA0NzAgUzc3NSA2MDQgODkxIDczMCIvPgo8cGF0aCBkPSJNNTgxIC03MCBDNTQxIDEzMCA2NjEgMjA2IDc2NiAyMzkgUzEwMzYgMjkyIDg5MCA0NzAgUzc4MyA2MDQgODk5IDczMCIvPgo8cGF0aCBkPSJNNTg5IC03MCBDNTQ5IDEzMCA2NjkgMjA2IDc3NCAyMzkgUzEwNDQgMjkyIDg5OCA0NzAgUzc5MSA2MDQgOTA3IDczMCIvPgo8cGF0aCBkPSJNNTk3IC03MCBDNTU3IDEzMCA2NzcgMjA2IDc4MiAyMzkgUzEwNTIgMjkyIDkwNiA0NzAgUzc5OSA2MDQgOTE1IDczMCIvPgo8cGF0aCBkPSJNNjA1IC03MCBDNTY1IDEzMCA2ODUgMjA2IDc5MCAyMzkgUzEwNjAgMjkyIDkxNCA0NzAgUzgwNyA2MDQgOTIzIDczMCIvPgo8cGF0aCBkPSJNNjEzIC03MCBDNTczIDEzMCA2OTMgMjA2IDc5OCAyMzkgUzEwNjggMjkyIDkyMiA0NzAgUzgxNSA2MDQgOTMxIDczMCIvPgo8cGF0aCBkPSJNNjIxIC03MCBDNTgxIDEzMCA3MDEgMjA2IDgwNiAyMzkgUzEwNzYgMjkyIDkzMCA0NzAgUzgyMyA2MDQgOTM5IDczMCIvPgo8cGF0aCBkPSJNNjI5IC03MCBDNTg5IDEzMCA3MDkgMjA2IDgxNCAyMzkgUzEwODQgMjkyIDkzOCA0NzAgUzgzMSA2MDQgOTQ3IDczMCIvPgo8cGF0aCBkPSJNNjM3IC03MCBDNTk3IDEzMCA3MTcgMjA2IDgyMiAyMzkgUzEwOTIgMjkyIDk0NiA0NzAgUzgzOSA2MDQgOTU1IDczMCIvPgo8cGF0aCBkPSJNNjQ1IC03MCBDNjA1IDEzMCA3MjUgMjA2IDgzMCAyMzkgUzExMDAgMjkyIDk1NCA0NzAgUzg0NyA2MDQgOTYzIDczMCIvPgo8cGF0aCBkPSJNNjUzIC03MCBDNjEzIDEzMCA3MzMgMjA2IDgzOCAyMzkgUzExMDggMjkyIDk2MiA0NzAgUzg1NSA2MDQgOTcxIDczMCIvPgo8cGF0aCBkPSJNNjYxIC03MCBDNjIxIDEzMCA3NDEgMjA2IDg0NiAyMzkgUzExMTYgMjkyIDk3MCA0NzAgUzg2MyA2MDQgOTc5IDczMCIvPgo8cGF0aCBkPSJNNjY5IC03MCBDNjI5IDEzMCA3NDkgMjA2IDg1NCAyMzkgUzExMjQgMjkyIDk3OCA0NzAgUzg3MSA2MDQgOTg3IDczMCIvPgo8cGF0aCBkPSJNNjc3IC03MCBDNjM3IDEzMCA3NTcgMjA2IDg2MiAyMzkgUzExMzIgMjkyIDk4NiA0NzAgUzg3OSA2MDQgOTk1IDczMCIvPgo8cGF0aCBkPSJNNjg1IC03MCBDNjQ1IDEzMCA3NjUgMjA2IDg3MCAyMzkgUzExNDAgMjkyIDk5NCA0NzAgUzg4NyA2MDQgMTAwMyA3MzAiLz4KPHBhdGggZD0iTTY5MyAtNzAgQzY1MyAxMzAgNzczIDIwNiA4NzggMjM5IFMxMTQ4IDI5MiAxMDAyIDQ3MCBTODk1IDYwNCAxMDExIDczMCIvPgo8cGF0aCBkPSJNNzAxIC03MCBDNjYxIDEzMCA3ODEgMjA2IDg4NiAyMzkgUzExNTYgMjkyIDEwMTAgNDcwIFM5MDMgNjA0IDEwMTkgNzMwIi8+CjxwYXRoIGQ9Ik03MDkgLTcwIEM2NjkgMTMwIDc4OSAyMDYgODk0IDIzOSBTMTE2NCAyOTIgMTAxOCA0NzAgUzkxMSA2MDQgMTAyNyA3MzAiLz4KPHBhdGggZD0iTTcxNyAtNzAgQzY3NyAxMzAgNzk3IDIwNiA5MDIgMjM5IFMxMTcyIDI5MiAxMDI2IDQ3MCBTOTE5IDYwNCAxMDM1IDczMCIvPgo8cGF0aCBkPSJNNzI1IC03MCBDNjg1IDEzMCA4MDUgMjA2IDkxMCAyMzkgUzExODAgMjkyIDEwMzQgNDcwIFM5MjcgNjA0IDEwNDMgNzMwIi8+CjxwYXRoIGQ9Ik03MzMgLTcwIEM2OTMgMTMwIDgxMyAyMDYgOTE4IDIzOSBTMTE4OCAyOTIgMTA0MiA0NzAgUzkzNSA2MDQgMTA1MSA3MzAiLz4KPHBhdGggZD0iTTc0MSAtNzAgQzcwMSAxMzAgODIxIDIwNiA5MjYgMjM5IFMxMTk2IDI5MiAxMDUwIDQ3MCBTOTQzIDYwNCAxMDU5IDczMCIvPgo8cGF0aCBkPSJNNzQ5IC03MCBDNzA5IDEzMCA4MjkgMjA2IDkzNCAyMzkgUzEyMDQgMjkyIDEwNTggNDcwIFM5NTEgNjA0IDEwNjcgNzMwIi8+CjxwYXRoIGQ9Ik03NTcgLTcwIEM3MTcgMTMwIDgzNyAyMDYgOTQyIDIzOSBTMTIxMiAyOTIgMTA2NiA0NzAgUzk1OSA2MDQgMTA3NSA3MzAiLz4KPHBhdGggZD0iTTc2NSAtNzAgQzcyNSAxMzAgODQ1IDIwNiA5NTAgMjM5IFMxMjIwIDI5MiAxMDc0IDQ3MCBTOTY3IDYwNCAxMDgzIDczMCIvPgo8cGF0aCBkPSJNNzczIC03MCBDNzMzIDEzMCA4NTMgMjA2IDk1OCAyMzkgUzEyMjggMjkyIDEwODIgNDcwIFM5NzUgNjA0IDEwOTEgNzMwIi8+CjxwYXRoIGQ9Ik03ODEgLTcwIEM3NDEgMTMwIDg2MSAyMDYgOTY2IDIzOSBTMTIzNiAyOTIgMTA5MCA0NzAgUzk4MyA2MDQgMTA5OSA3MzAiLz4KPHBhdGggZD0iTTc4OSAtNzAgQzc0OSAxMzAgODY5IDIwNiA5NzQgMjM5IFMxMjQ0IDI5MiAxMDk4IDQ3MCBTOTkxIDYwNCAxMTA3IDczMCIvPgo8cGF0aCBkPSJNNzk3IC03MCBDNzU3IDEzMCA4NzcgMjA2IDk4MiAyMzkgUzEyNTIgMjkyIDExMDYgNDcwIFM5OTkgNjA0IDExMTUgNzMwIi8+CjxwYXRoIGQ9Ik04MDUgLTcwIEM3NjUgMTMwIDg4NSAyMDYgOTkwIDIzOSBTMTI2MCAyOTIgMTExNCA0NzAgUzEwMDcgNjA0IDExMjMgNzMwIi8+CjxwYXRoIGQ9Ik04MTMgLTcwIEM3NzMgMTMwIDg5MyAyMDYgOTk4IDIzOSBTMTI2OCAyOTIgMTEyMiA0NzAgUzEwMTUgNjA0IDExMzEgNzMwIi8+CjwvZz4KPGcgZmlsbD0iI2VkZjRkYiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NCA1NCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RkZjFhMiIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJtMCA5IDE5LTkgMTkgOS0xOSA5ek00IDIwbDE1IDcgMTUtN000IDI5bDE1IDcgMTUtNyIvPjwvZz4KPHRleHQgeD0iMTA3IiB5PSI4MCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjMiPlNDSE9MQVJTPC90ZXh0Pgo8dGV4dCB4PSI0OCIgeT0iMzAwIiBmb250LXNpemU9IjExNiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii03Ij5DYW1wdXM8L3RleHQ+PHRleHQgeD0iNDgiIHk9IjQwOSIgZm9udC1zaXplPSIxMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSItNyI+UGFzczx0c3BhbiBmaWxsPSIjZGVlZDlkIj4uPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik01NSA1MDJoNDUxIiBzdHJva2U9IiNhN2MzYWEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTYiIHk9IjU1NCIgZm9udC1zaXplPSIyMSIgbGV0dGVyLXNwYWNpbmc9IjMiPlZJU0lUT1IgQUNDRVNTPC90ZXh0Pjx0ZXh0IHg9IjU2IiB5PSI1ODkiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiNiZmQzYmQiPlNjaG9sYXJzIEdyb3VwIG9mIEVkdWNhdGlvbjwvdGV4dD4KPC9nPjwvc3ZnPgo=" alt="Card artwork" draggable="false"><div id="qr" tabindex="0" role="group" aria-label="QR placement. Drag or use arrow keys to move."><img id="code" alt="" draggable="false"><span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><button class="corner d" id="handle" aria-label="Resize QR code by dragging. Use the Size field for keyboard resizing."></button></div></div></div>
+<div class="foot"><span class="filename" id="current"></span><div class="pager"><button id="prev" aria-label="Previous QR code">‹</button><span id="counter"></span><button id="next" aria-label="Next QR code">›</button></div></div></section>
+<section class="panel queue"><div class="head"><h2>QR queue <span class="count" id="count">3</span></h2><span class="meta">Filename order</span></div><div id="files" class="list" aria-label="QR files"></div></section><div class="studio-note"><div><strong>One design. Endless possibilities.</strong><p>Any artwork size. Every QR in your queue. All your selected formats.</p></div><span class="studio-orb" aria-hidden="true"></span></div></div>
+<aside class="panel settings"><section><h2>Source files</h2><label class="title" for="template">Card artwork</label><label class="drop" for="template"><span class="ico">▧</span><span><strong id="artname">Choose artwork</strong><small>SVG, PNG, JPG or WebP · any dimensions</small></span><span class="plus">+</span></label><input class="pick" id="template" type="file" accept=".svg,.png,.jpg,.jpeg,.webp">
+<label class="title" for="batch">QR codes</label><label class="drop" for="batch"><span class="ico gridicon">⊞</span><span><strong id="batchname">Choose PNG or SVG files</strong><small>Select all codes together</small></span><span class="plus">+</span></label><input class="pick" id="batch" type="file" multiple accept=".png,.svg,image/png,image/svg+xml"></section>
+<section><div class="subhead"><h2>Placement</h2><button class="link" id="reset">Reset</button></div><p class="hint">Drag the QR on the card or enter its position in pixels.</p>
+<div class="fields"><label>X position<span><input id="x" type="number" min="0" step="any" aria-label="X position"><em>px</em></span></label><label>Y position<span><input id="y" type="number" min="0" step="any" aria-label="Y position"><em>px</em></span></label></div>
+<label class="size">QR size <span class="szbox"><input id="size" type="number" min="1" step="any" aria-label="QR size"><em>px</em></span></label><input type="range" id="range" min="1" aria-label="Adjust QR size"></section>
+<section class="export"><h2>Export</h2>
+<fieldset class="formats" id="file-formats"><legend>Formats · select one or more</legend><label><input type="checkbox" value="pdf" checked> PDF</label><label><input type="checkbox" value="png" checked> PNG</label><label><input type="checkbox" value="jpg"> JPG</label><label><input type="checkbox" value="jpeg"> JPEG</label><label><input type="checkbox" value="svg"> SVG</label></fieldset>
+<small>PDF combines all cards, one per page. JPG and JPEG use the same image encoding.</small>
+<fieldset class="formats"><legend>Packaging</legend><label><input type="radio" name="format" id="zip-format" checked> One ZIP (all selected formats)</label><label><input type="radio" name="format" id="svg-format"> Separate files in folder</label><label><input type="radio" name="format" id="pdf-direct"> Combined PDF only</label></fieldset>
+<label class="title" for="raster-scale">Image resolution</label><select id="raster-scale"><option value="1">Original size (1×)</option><option value="2" selected>High resolution (2×)</option><option value="3">Extra high resolution (3×)</option></select>
+<small>Images keep the uploaded proportions. PDF pages fit the whole artwork without cropping or stretching.</small>
+<label class="title" for="paper-size">PDF page size</label><select id="paper-size"><option value="original">Match uploaded artwork</option><option value="a4">A4 · auto orientation</option><option value="a3">A3 · auto orientation</option><option value="letter">US Letter · auto orientation</option></select>
+<label class="title" for="print-dpi">Artwork pixels per inch (PDF original size)</label><input id="print-dpi" type="number" min="36" max="2400" value="96"><small>For an A4 image at 300 DPI, enter 300 or select A4 above. SVG physical units are preserved.</small><p id="size-summary" class="hint" aria-live="polite"></p>
+<button type="button" id="pick-folder" class="folder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span id="folder-label">Choose export folder</span></button>
+<p id="destination" class="destination" aria-live="polite"></p>
+<div id="folder-help" class="destination" hidden>
+<p id="folder-reason" role="status"></p>
+<button type="button" class="folder" id="zip-fallback">Download ZIP to extract</button>
+<div id="offline-actions"><button type="button" class="folder" id="offline-project">Download project for folder export</button><small>Open the downloaded HTML file in desktop Chrome or Edge. It includes your artwork, QR queue and placement.</small></div>
+</div>
+<button id="export"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span id="exportlabel">Export sample ZIP</span></button><small>Choose formats above, then export the whole queue.</small></section></aside></div>
+<p class="notice" role="status" aria-live="polite" id="notice" hidden></p></main>
+<script type="application/json" id="project-data"></script>
+<script>const demoCodes = ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"33\" height=\"33\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM20 12h1v1h-1zM24 12h1v1h-1zM27 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1z\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"33\" height=\"33\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM4 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM12 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM22 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM28 28h1v1h-1z\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"33\" height=\"33\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM12 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z\"/></svg>"];</script><script>// ZIP32 writer. Each compressed card is released after it reaches the output sink.
+const utf8 = new TextEncoder();
+const crcTable = Uint32Array.from({length:256}, (_, n) => {
+  for (let bit=0; bit<8; bit++) n = (n>>>1) ^ ((n&1) ? 0xedb88320 : 0);
+  return n>>>0;
+});
+function zipCRC(bytes, previous=0) {
+  let crc = ~previous;
+  for (const byte of bytes) crc = (crc>>>8) ^ crcTable[(crc^byte)&255];
+  return (~crc)>>>0;
+}
+function record(length, fields) {
+  const buffer = new Uint8Array(length), view = new DataView(buffer.buffer);
+  for (const [offset, width, value] of fields) view['setUint'+width](offset,value,true);
+  return buffer;
+}
+class CardZip {
+  constructor(write) { this.write=write; this.offset=0; this.directory=[]; }
+  async add(name, parts) {
+    const filename=utf8.encode(name);
+    if(filename.length>65535 || this.directory.length>=65535) throw Error('This batch exceeds ZIP limits.');
+    let rawLength=0, crc=0;
+    for(const part of parts){ rawLength+=part.byteLength; crc=zipCRC(part,crc); }
+    const data=new Blob(parts);
+    let payload=data, method=0, compressor;
+    try {compressor=new CompressionStream('deflate-raw');} catch {}
+    if(compressor){payload=await new Response(data.stream().pipeThrough(compressor)).blob();method=8;}
+    const common=[[0,16,20],[2,16,2048],[4,16,method],[6,16,0],[8,16,33],[10,32,crc],[14,32,payload.size],[18,32,rawLength],[22,16,filename.length]];
+    const shifted = offset=>common.map(([i,w,v])=>[i+offset,w,v]);
+    const header=record(30,[[0,32,0x04034b50],...shifted(4)]);
+    const center=record(46,[[0,32,0x02014b50],[4,16,20],...shifted(6),[42,32,this.offset]]);
+    this.offset+=header.length+filename.length+payload.size;
+    if(this.offset>0xffffffff || rawLength>0xffffffff) throw Error('This ZIP exceeds 4 GB. Use smaller batches or lighter artwork.');
+    this.directory.push(new Blob([center,filename]));
+    await this.write(new Blob([header,filename,payload]));
+  }
+  async finish() {
+    const directory=new Blob(this.directory);
+    if(this.offset+directory.size+22>0xffffffff) throw Error('This ZIP exceeds 4 GB. Export a smaller batch.');
+    await this.write(new Blob([directory,record(22,[[0,32,0x06054b50],[8,16,this.directory.length],[10,16,this.directory.length],[12,32,directory.size],[16,32,this.offset]])]));
+  }
+}
+function distinctName(input, used) {
+  const stem=input.replace(/\.(?:png|svg)$/i,'').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'') || 'qr';
+  let name='card-'+stem+'.svg', i=2;
+  while(used.has(name.toLowerCase())) {name='card-'+stem+'-'+i+'.svg';i++;}
+  used.add(name.toLowerCase());return name;
+}
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const svgType='image/svg+xml', toURI=xml=>'data:'+svgType+';base64,'+btoa(String.fromCharCode(...new TextEncoder().encode(xml)));
+function fileURI(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Could not read this file.'));r.readAsDataURL(blob);});}
+function imageSize(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve([img.naturalWidth,img.naturalHeight]);img.onerror=()=>reject(Error('This image could not be opened.'));img.src=src;});}
+const demo=demoCodes.map((xml,i)=>({name:'visitor-'+String(i+1).padStart(3,'0')+'.svg',uri:toURI(xml)}));
+let artwork={w:1080,h:630,printW:'1080',printH:'630',uri:null},codes=demo, index=0, sample=true, hasArt=false, busy=false;
+let width=175, x=826, y=380, noticeTimer;
+function status(msg,hold=false){clearTimeout(noticeTimer);$('notice').textContent=msg;$('notice').hidden=!msg;if(!hold)noticeTimer=setTimeout(()=>{$('notice').hidden=true;},7500);}
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const rounded=v=>Math.round(v*1000)/1000;
+function fitBoard(){const stage=$('board').parentElement;const css=getComputedStyle(stage);const aw=Math.max(1,stage.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)),ah=Math.max(1,stage.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom));const scale=Math.min(aw/artwork.w,ah/artwork.h);$('board').style.width=artwork.w*scale+'px';$('board').style.height=artwork.h*scale+'px';}
+function placement(){
+  width=clamp(width,Math.min(1,artwork.w,artwork.h),Math.min(artwork.w,artwork.h));x=clamp(x,0,artwork.w-width);y=clamp(y,0,artwork.h-width);
+  Object.assign($('qr').style,{width:width/artwork.w*100+'%',height:width/artwork.h*100+'%',left:x/artwork.w*100+'%',top:y/artwork.h*100+'%'});
+  for(const [id,val,max] of [['x',x,artwork.w-width],['y',y,artwork.h-width],['size',width,Math.min(artwork.w,artwork.h)],['range',width,Math.min(artwork.w,artwork.h)]]){
+    $(id).max=max;$(id).value=rounded(val);
+  }
+}
+function reset(){width=Math.min(artwork.w,artwork.h)*175/630;x=artwork.w-width-artwork.w*79/1080;y=artwork.h-width-artwork.h*75/630;placement();}
+function select(i){
+  index=i;const item=codes[i];$('code').src=item?.uri??demo[0].uri;$('code').style.opacity=item?'1':'.35';
+  $('current').textContent=item?.name??'QR placement guide';$('counter').textContent=(item?i+1:0)+' / '+codes.length;
+  $('prev').disabled=i<=0;$('next').disabled=i>=codes.length-1;
+  const old=$('files').querySelector('.selected');if(old){old.classList.remove('selected');old.removeAttribute('aria-current');}
+  const row=$('files').children[i];if(item && row){row.classList.add('selected');row.setAttribute('aria-current','true');}
+}
+function refresh(){
+  $('mode').textContent=sample?'Sample project':'Your project';$('count').textContent=codes.length;
+  $('dimensions').textContent=rounded(artwork.w)+' × '+rounded(artwork.h)+' px';updateSizeSummary();
+  updateExportControls();
+  const rows=document.createDocumentFragment();
+  codes.forEach((item,i)=>{const row=document.createElement('button');row.className='row';const img=new Image();img.loading='lazy';img.alt='';img.src=item.uri;
+    const name=document.createElement('span');name.className='rowname';name.textContent=item.name;const type=document.createElement('span');type.className='type';type.textContent=item.name.split('.').pop().toUpperCase();
+    row.append(img,name,type);row.onclick=()=>select(i);rows.append(row);});
+  $('files').replaceChildren(rows);if(!codes.length){const p=document.createElement('p');p.className='empty';p.textContent='Choose PNG or SVG QR codes to fill the queue.';$('files').append(p);}
+  select(Math.min(index,Math.max(0,codes.length-1)));fitBoard();placement();
+}
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+$('reset').onclick=reset;
+for(const id of ['x','y','size','range']) $(id).addEventListener(id==='range'?'input':'change',()=>{const n=$(id).valueAsNumber;if(Number.isFinite(n)){if(id==='x')x=n;else if(id==='y')y=n;else width=n;}placement();});
+let drag;
+$('qr').onpointerdown=e=>{if(busy||e.button!==0)return;e.preventDefault();$('qr').focus();drag={id:e.pointerId,resize:e.target===$('handle'),cx:e.clientX,cy:e.clientY,x,y,width};$('qr').setPointerCapture(e.pointerId);};
+$('qr').onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const scale=artwork.w/$('board').getBoundingClientRect().width, dx=(e.clientX-drag.cx)*scale,dy=(e.clientY-drag.cy)*scale;
+  if(drag.resize)width=Math.min(artwork.w-x,artwork.h-y,drag.width+(Math.abs(dx)>Math.abs(dy)?dx:dy));else{x=drag.x+dx;y=drag.y+dy;}placement();};
+$('qr').onlostpointercapture=()=>{drag=null;};
+$('qr').onkeydown=e=>{const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},delta=keys[e.key];if(!delta||busy)return;e.preventDefault();x+=delta[0]*(e.shiftKey?10:1);y+=delta[1]*(e.shiftKey?10:1);placement();};
+function lock(yes){busy=yes;document.querySelector('main .layout').inert=yes;$('export').disabled=yes;}
+function readSVG(xml){
+  const doc=new DOMParser().parseFromString(xml,'image/svg+xml'),root=doc.documentElement;
+  if(root.localName!=='svg'||root.namespaceURI!=='http://www.w3.org/2000/svg'||doc.querySelector('parsererror'))throw Error('Invalid SVG.');
+  // Isolated image rendering uses only embedded artwork. Reject unportable references.
+  for(const node of doc.querySelectorAll('*')){
+    for(const a of node.attributes){if(a.localName==='href'&&a.value&&!/^(#|data:)/i.test(a.value))throw Error('Embed linked assets inside the SVG first.');}
+  }
+  const v=(root.getAttribute('viewBox')||'').trim().split(/[ ,\s]+/).map(Number);
+  const unit={px:1,in:96,mm:96/25.4,cm:96/2.54,pt:96/72,pc:16,'':1};
+  function dim(attr){const s=root.getAttribute(attr)||'',m=/^(\d*\.?\d+(?:e[+-]?\d+)?)\s*(px|in|mm|cm|pt|pc)?$/i.exec(s.trim());return m&&Number(m[1])>0?{value:Number(m[1])*unit[(m[2]||'').toLowerCase()],label:s.trim()}:null;}
+  const w=dim('width'),h=dim('height'),vb=v.length===4&&v.every(Number.isFinite)&&v[2]>0&&v[3]>0;
+  const width=w?.value??(vb?(h?h.value*v[2]/v[3]:v[2]):0),height=h?.value??(vb?(w?w.value*v[3]/v[2]:v[3]):0);
+  return {w:width,h:height,printW:w?.label??String(width),printH:h?.label??String(height)};
+}
+async function readQR(file) {
+  const extension = file.name.split('.').pop().toLowerCase();
+  let mime;
+  if (extension === 'svg') {
+    readSVG(await file.text());
+    mime = svgType;
+  } else if (extension === 'png') {
+    const header = new Uint8Array(await file.slice(0,8).arrayBuffer());
+    const signature = [137,80,78,71,13,10,26,10];
+    if (!signature.every((byte,index) => header[index] === byte)) throw Error('Invalid PNG file.');
+    mime = 'image/png';
+  } else {
+    throw Error('Choose PNG or SVG QR codes.');
+  }
+  const uri = await fileURI(new Blob([file],{type:mime}));
+  await imageSize(uri);
+  return {name:file.name,uri};
+}
+async function loadInputs(kind,selection){
+  const files=Array.from(selection);if(!files.length||busy)return;lock(true);
+  try{
+    if(kind==='template'){
+      if(files.length!==1)throw Error('Choose one card artwork file.');
+      const f=files[0],ext=f.name.split('.').pop().toLowerCase(),type={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',svg:svgType}[ext];if(!type)throw Error('Choose PNG, JPG, JPEG, WebP or SVG artwork.');
+      const uri=await fileURI(new Blob([f],{type}));let d=ext==='svg'?readSVG(await f.text()):null;const [w,h]=await imageSize(uri);
+      if(!d?.w||!d?.h)d={w,h,printW:String(w),printH:String(h)};if(!d.w||!d.h)throw Error('The artwork needs a positive width and height.');
+      artwork={...d,uri,sourceType:ext};hasArt=true;$('art').src=uri;$('artname').textContent=f.name;
+      if(sample)codes=[];sample=false;reset();status(codes.length?'Artwork loaded.':'Artwork loaded. Now choose your PNG or SVG QR codes.');
+    }else{
+      const result=[];let active='';
+      try {
+        for (const [i,file] of files.entries()) {
+          active = file.name;
+          if (i % 15 === 0) status('Opening QR codes '+(i+1)+' / '+files.length,true);
+          result.push(await readQR(file));
+        }
+      }
+      catch(e){throw Error(active+' — '+e.message);}
+      codes=result.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));sample=false;index=0;
+      $('batchname').textContent=codes.length+' QR code'+(codes.length===1?'':'s')+' selected';
+      status(hasArt?'QR queue ready.':'QR queue ready. Choose your card artwork to export.');
+      if(!hasArt){$('art').removeAttribute('src');$('art').alt='Upload your card artwork';$('board').style.background='#fff';}
+    }
+  }catch(e){status(e.message);}finally{lock(false);refresh();$(kind).value='';}
+}
+for(const id of ['template','batch']){const input=$(id),drop=document.querySelector('.drop[for="'+id+'"]');input.onchange=()=>loadInputs(id,input.files);
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');loadInputs(id,e.dataTransfer.files);};}
+function makeParts(art,left,top,side){
+  const root='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+art.printW+'" height="'+art.printH+'" viewBox="0 0 '+art.w+' '+art.h+'">';
+  return [utf8.encode(root+'<image width="'+art.w+'" height="'+art.h+'" preserveAspectRatio="none" xlink:href="'+art.uri+'"/><image x="'+left+'" y="'+top+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid meet" xlink:href="'),utf8.encode('"/></svg>')];
+}
+let exportFolder = null;
+function canPickHere() {
+  if (typeof window.showDirectoryPicker !== 'function' || window.isSecureContext === false) return false;
+  if (window.self === window.top) return true;
+  try { return window.top.location.origin === window.location.origin && window.origin !== 'null'; }
+  catch { return false; }
+}
+let folderPickerAvailable = canPickHere();
+function showRecovery(message) {
+  $('folder-reason').textContent = message;
+  $('folder-help').hidden = false;
+}
+
+
+function updateExportControls() {
+  const individual = $('svg-format').checked;
+  const cards = codes.length + (codes.length === 1 ? ' card' : ' cards');
+  $('export').disabled = busy || (!sample && !hasArt) || !codes.length || (individual && !folderPickerAvailable) || (!selectedFormats().length && !$('pdf-direct').checked);
+  $('exportlabel').textContent = $('pdf-direct').checked ? 'Export combined PDF' : individual ? 'Export ' + cards + ' to folder' : 'Export selected formats as ZIP';
+  $('folder-label').textContent = exportFolder ? 'Change export folder' : 'Choose export folder';
+  $('destination').textContent = exportFolder ? 'Save to folder · ' + exportFolder.name :
+    (individual ? 'Choose a folder for the selected formats.' : 'Default destination · Browser downloads');
+  $('pick-folder').disabled = !folderPickerAvailable;
+  $('svg-format').disabled = !folderPickerAvailable;
+  $('zip-fallback').disabled = busy || (!sample && !hasArt) || !codes.length;
+  $('offline-actions').hidden = window.location?.protocol === 'file:';
+  if (!folderPickerAvailable && !$('folder-reason').textContent) {
+    showRecovery('This view cannot open a folder picker. Download a ZIP, then extract the cards into your chosen folder.');
+  }
+}
+
+async function chooseFolder() {
+  const options = {id:'cardpress-export', mode:'readwrite'};
+  if (exportFolder) options.startIn = exportFolder;
+  const directory = await window.showDirectoryPicker(options);
+  exportFolder = directory;
+  $('folder-help').hidden = true;
+  updateExportControls();
+  return directory;
+}
+
+function exportError(error) {
+  if (error.name === 'AbortError') return 'Export cancelled.';
+  if (['SecurityError','NotAllowedError'].includes(error.name)) {
+    if (error.name === 'SecurityError') {
+      exportFolder = null;
+      folderPickerAvailable = false;
+      $('svg-format').checked = false;
+      $('zip-format').checked = true;
+    }
+    const message = error.name === 'SecurityError'
+      ? 'This view blocked the folder picker. Download a ZIP here or continue with the offline project.'
+      : 'Write access was declined. Choose a different folder or download a ZIP and extract it.';
+    showRecovery(message);
+    return message;
+  }
+  return error.message || 'Could not save the export.';
+}
+
+$('pick-folder').onclick = async () => {
+  if (busy) return;
+  lock(true);
+  try { await chooseFolder(); status('Export folder selected.'); }
+  catch (error) { if (error.name !== 'AbortError') status(exportError(error)); }
+  finally { lock(false); updateExportControls(); }
+};
+$('svg-format').onchange = $('zip-format').onchange = $('pdf-direct').onchange = updateExportControls;
+document.querySelectorAll('#file-formats input').forEach(el=>el.onchange=updateExportControls);
+
+async function newOutputFile(folder, name) {
+  const dot = name.lastIndexOf('.');
+  const stem = name.slice(0, dot), extension = name.slice(dot);
+  let candidate = name, suffix = 2;
+  while (true) {
+    try { await folder.getFileHandle(candidate); }
+    catch (error) {
+      if (error.name === 'NotFoundError') break;
+      if (error.name !== 'TypeMismatchError') throw error;
+    }
+    candidate = stem + '-' + suffix++ + extension;
+  }
+  const handle = await folder.getFileHandle(candidate, {create:true});
+  return {folder, name:candidate, handle};
+}
+
+async function discardIncomplete(file, writer) {
+  if (writer) { try { await writer.abort(); } catch {} }
+  if (file) {
+    try { if ((await file.handle.getFile()).size === 0) await file.folder.removeEntry(file.name); } catch {}
+  }
+}
+
+
+function pdfPageSize(){
+ const dpi=Number($('print-dpi').value);if(!Number.isFinite(dpi)||dpi<36||dpi>2400)throw Error('Enter a PDF resolution from 36 to 2400 DPI.');
+ const sizes={a4:[210,297],a3:[297,420],letter:[215.9,279.4]},preset=sizes[$('paper-size').value];
+ if(preset){let [w,h]=preset;if(artwork.w>artwork.h)[w,h]=[h,w];return {w:w*72/25.4,h:h*72/25.4};}
+ const physical=artwork.sourceType==='svg'||(/^data:image\/svg/i.test(artwork.uri||'')&&/[a-z]/i.test(artwork.printW||''));
+ return {w:artwork.w*72/(physical?96:dpi),h:artwork.h*72/(physical?96:dpi)};
+}
+function updateSizeSummary(){try{const p=pdfPageSize();$('size-summary').textContent='PDF: '+rounded(p.w*25.4/72)+' × '+rounded(p.h*25.4/72)+' mm · '+(artwork.w>artwork.h?'landscape':artwork.w<artwork.h?'portrait':'square');}catch(e){$('size-summary').textContent=e.message;}}
+$('paper-size').onchange=$('print-dpi').oninput=updateSizeSummary;
+function selectedFormats(){return [...document.querySelectorAll('#file-formats input:checked')].map(el=>el.value);}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);}
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Could not render an image. Check that SVG assets are embedded.'));im.src=src;});}
+function canvasBlob(canvas,type){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image encoding failed. Try a lower resolution.')),type,.98));}
+// Self-contained PDF writer: JPEG image streams and byte-accurate cross-reference table.
+class CardPDF {
+ constructor(w,h){this.w=w;this.h=h;this.pages=[];this.bytes=0;}
+ add(bytes,w,h){this.bytes+=bytes.length;if(this.bytes>320*1024*1024)throw Error('Combined PDF is too large. Use a lower resolution or smaller batch.');this.pages.push({bytes,w,h});}
+ finish(){const chunks=[],offsets=[0];let length=0;const push=p=>{const v=typeof p==='string'?utf8.encode(p):p;chunks.push(v);length+=v.length;};
+ const object=(id,parts)=>{offsets[id]=length;push(id+' 0 obj\n');for(const p of parts)push(p);push('\nendobj\n');};
+ push('%PDF-1.4\n');object(1,['<< /Type /Catalog /Pages 2 0 R >>']);object(2,['<< /Type /Pages /Count '+this.pages.length+' /Kids ['+this.pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+ this.pages.forEach((p,i)=>{const id=3+i*3;object(id,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.w} ${this.h}] /Resources << /XObject << /Im ${id+1} 0 R >> >> /Contents ${id+2} 0 R >>`]);object(id+1,[`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`,p.bytes,'\nendstream']);const scale=Math.min(this.w/p.w,this.h/p.h),iw=p.w*scale,ih=p.h*scale;const cmd=`q ${iw} 0 0 ${ih} ${(this.w-iw)/2} ${(this.h-ih)/2} cm /Im Do Q\n`;object(id+2,[`<< /Length ${utf8.encode(cmd).length} >>\nstream\n`,cmd,'endstream']);});
+ const at=length;push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');for(let i=1;i<offsets.length;i++)push(String(offsets[i]).padStart(10,'0')+' 00000 n \n');push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${at}\n%%EOF`);return new Blob(chunks,{type:'application/pdf'});}
+}
+async function exportBatch(folder,individual,zipName,pickedFile,directPDF=false){
+ let writer=null,pendingFile=null,completed=0;
+ try{
+ const formats=directPDF?['pdf']:selectedFormats();if(!formats.length)throw Error('Select at least one export format.');
+ const scale=Number($('raster-scale').value),rw=Math.round(artwork.w*scale),rh=Math.round(artwork.h*scale);
+ const raster=formats.some(f=>f!=='svg');if(raster&&(rw>16384||rh>16384||rw*rh>64000000))throw Error('Image dimensions are too large. Select a lower resolution.');
+ const base=raster?await loadImage(artwork.uri||$('art').src):null;
+ if(!artwork.uri)artwork.uri=$('art').src;
+ const [start,end]=makeParts(artwork,x,y,width),chunks=[],names=new Set();let buffered=0;
+ const save=async(name,blob)=>{if(folder){pendingFile=await newOutputFile(folder,name);writer=await pendingFile.handle.createWritable();await writer.write(blob);await writer.close();writer=null;pendingFile=null;}else downloadBlob(blob,name);};
+ let zip=null;if(!individual&&!directPDF){if(folder)pendingFile=await newOutputFile(folder,zipName);if(pendingFile)writer=await pendingFile.handle.createWritable();zip=new CardZip(async blob=>{if(writer)await writer.write(blob);else{buffered+=blob.size;if(buffered>640*1024*1024)throw Error('Download exceeds memory limit. Use a smaller batch.');chunks.push(blob);}});}
+ const emit=async(name,blob)=>{if(zip)await zip.add(name,[new Uint8Array(await blob.arrayBuffer())]);else await save(name,blob);};
+ const page=pdfPageSize();const pdf=formats.includes('pdf')?new CardPDF(page.w,page.h):null;
+ for(const code of codes){
+ $('exportlabel').textContent='Exporting '+(completed+1)+' / '+codes.length;status($('exportlabel').textContent,true);
+ const stem=distinctName(code.name,names).slice(0,-4);
+ if(formats.includes('svg'))await emit((zip?'SVG/':'')+stem+'.svg',new Blob([start,utf8.encode(code.uri),end],{type:svgType}));
+ if(raster){const canvas=document.createElement('canvas');canvas.width=rw;canvas.height=rh;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable.');ctx.scale(rw/artwork.w,rh/artwork.h);ctx.drawImage(base,0,0,artwork.w,artwork.h);const qr=await loadImage(code.uri);ctx.imageSmoothingEnabled=false;ctx.drawImage(qr,x,y,width,width);
+ if(formats.includes('png'))await emit((zip?'PNG/':'')+stem+'.png',await canvasBlob(canvas,'image/png'));
+ if(pdf||formats.includes('jpg')||formats.includes('jpeg')){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,artwork.w,artwork.h);const jpeg=await canvasBlob(canvas,'image/jpeg');if(pdf)pdf.add(new Uint8Array(await jpeg.arrayBuffer()),rw,rh);for(const ext of ['jpg','jpeg'])if(formats.includes(ext))await emit((zip?ext.toUpperCase()+'/':'')+stem+'.'+ext,jpeg);}
+ canvas.width=canvas.height=0;}
+ completed++;await new Promise(r=>setTimeout(r,0));}
+ if(pdf)await emit('qr-cards-combined.pdf',pdf.finish());
+ if(zip){await zip.finish();if(writer){await writer.close();writer=null;pendingFile=null;}else downloadBlob(new Blob(chunks,{type:'application/zip'}),zipName);}
+ status(completed+' cards exported in '+formats.join(', ').toUpperCase()+'.');
+ }catch(error){await discardIncomplete(pendingFile,writer);status(exportError(error)+(individual&&completed?' Some completed files remain in the folder.':''),true);}
+}
+async function runExport(forceZip=false){
+ if(busy||(!sample&&!hasArt)||!codes.length)return;lock(true);
+ try{const individual=!forceZip&&$('svg-format').checked,direct=!forceZip&&$('pdf-direct').checked;let folder=forceZip?null:exportFolder;
+ if(individual&&!folder)folder=await chooseFolder();if(folder&&(await folder.requestPermission({mode:'readwrite'}))!=='granted')throw new DOMException('Write access denied','NotAllowedError');
+ const run=()=>exportBatch(folder,individual,'qr-cards.zip',null,direct);if(folder&&navigator.locks)await navigator.locks.request('cardpress-folder-export',run);else await run();
+ }catch(error){status(exportError(error));}finally{lock(false);updateExportControls();}
+}
+$('export').onclick=()=>runExport();$('zip-fallback').onclick=()=>runExport(true);
+
+function bundleProject(template, project) {
+  const marker = '<script type="application/json" id="project-data">';
+  const at = template.indexOf(marker);
+  if (at < 0) throw Error('Could not load the offline editor.');
+  const split = at + marker.length;
+  // Filenames may contain markup. Keep project data inside its JSON element.
+  const json = JSON.stringify(project).replace(/</g,'\\u003c');
+  return new Blob([template.slice(0,split),json,template.slice(template.indexOf('<'+'/script>',split))],{type:'text/html'});
+}
+
+$('offline-project').onclick = async () => {
+  if (busy) return;
+  lock(true);
+  try {
+    const template = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const project = {artwork, codes, sample, hasArt, x, y, width, index,
+      paperSize:$('paper-size').value,printDpi:$('print-dpi').value,artworkName:$('artname').textContent, batchName:$('batchname').textContent};
+    const blob = bundleProject(template,project);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href=url; link.download='QR-Card-Project.html';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+    status('Open the downloaded project in desktop Chrome or Edge, then choose your export folder.');
+  } catch (error) { status(error.message); }
+  finally { lock(false); updateExportControls(); }
+};
+
+function restoreProject() {
+  const data = $('project-data').textContent.trim();
+  if (!data) return;
+  const p = JSON.parse(data);
+  $('paper-size').value=p.paperSize||'original';$('print-dpi').value=p.printDpi||96;artwork=p.artwork; codes=p.codes; sample=p.sample; hasArt=p.hasArt;
+  x=p.x; y=p.y; width=p.width; index=p.index;
+  $('artname').textContent=p.artworkName; $('batchname').textContent=p.batchName;
+  if (artwork.uri) $('art').src=artwork.uri;
+  else if (!sample) { $('art').removeAttribute('src'); $('art').alt='Upload your card artwork'; }
+  if (folderPickerAvailable) $('svg-format').checked=true;
+}
+restoreProject();
+new ResizeObserver(fitBoard).observe($('board').parentElement);
+refresh();
+</script></body></html>
