@@ -104,27 +104,33 @@ const $=id=>document.getElementById(id);
 const svgType='image/svg+xml', toURI=xml=>'data:'+svgType+';base64,'+btoa(String.fromCharCode(...new TextEncoder().encode(xml)));
 function fileURI(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Could not read this file.'));r.readAsDataURL(blob);});}
 function imageSize(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve([img.naturalWidth,img.naturalHeight]);img.onerror=()=>reject(Error('This image could not be opened.'));img.src=src;});}
-const demo=demoCodes.map((xml,i)=>({name:'visitor-'+String(i+1).padStart(3,'0')+'.svg',uri:toURI(xml)}));
+const demo=demoCodes.map((xml,i)=>({name:'visitor-'+String(i+1).padStart(3,'0')+'.svg',uri:toURI(xml),w:1,h:1}));
 let artwork={w:1080,h:630,printW:'1080',printH:'630',uri:null},codes=demo, index=0, sample=true, hasArt=false, busy=false;
 let width=175, x=826, y=380, noticeTimer;
 function status(msg,hold=false){clearTimeout(noticeTimer);$('notice').textContent=msg;$('notice').hidden=!msg;if(!hold)noticeTimer=setTimeout(()=>{$('notice').hidden=true;},7500);}
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
 const rounded=v=>Math.round(v*1000)/1000;
+function qrRatio(item=codes[index]){return item&&item.w>0&&item.h>0?item.h/item.w:1;}
+function qrHeight(item=codes[index],w=width){return w*qrRatio(item);}
 function fitBoard(){const stage=$('board').parentElement;const css=getComputedStyle(stage);const aw=Math.max(1,stage.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)),ah=Math.max(1,stage.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom));const scale=Math.min(aw/artwork.w,ah/artwork.h);$('board').style.width=artwork.w*scale+'px';$('board').style.height=artwork.h*scale+'px';}
 function placement(){
-  width=clamp(width,Math.min(1,artwork.w,artwork.h),Math.min(artwork.w,artwork.h));x=clamp(x,0,artwork.w-width);y=clamp(y,0,artwork.h-width);
-  Object.assign($('qr').style,{width:width/artwork.w*100+'%',height:width/artwork.h*100+'%',left:x/artwork.w*100+'%',top:y/artwork.h*100+'%'});
-  for(const [id,val,max] of [['x',x,artwork.w-width],['y',y,artwork.h-width],['size',width,Math.min(artwork.w,artwork.h)],['range',width,Math.min(artwork.w,artwork.h)]]){
+  const ratio=qrRatio(),maxW=Math.min(artwork.w,artwork.h/ratio);
+  width=clamp(width,Math.min(1,maxW),maxW);
+  const qh=width*ratio;
+  x=clamp(x,0,artwork.w-width);y=clamp(y,0,artwork.h-qh);
+  Object.assign($('qr').style,{width:width/artwork.w*100+'%',height:qh/artwork.h*100+'%',left:x/artwork.w*100+'%',top:y/artwork.h*100+'%'});
+  for(const [id,val,max] of [['x',x,artwork.w-width],['y',y,artwork.h-qh],['size',width,maxW],['range',width,maxW]]){
     $(id).max=max;$(id).value=rounded(val);
   }
 }
-function reset(){width=Math.min(artwork.w,artwork.h)*175/630;x=artwork.w-width-artwork.w*79/1080;y=artwork.h-width-artwork.h*75/630;placement();}
+function reset(){const ratio=qrRatio();width=Math.min(artwork.w,artwork.h/ratio)*175/630;const qh=width*ratio;x=artwork.w-width-artwork.w*79/1080;y=artwork.h-qh-artwork.h*75/630;placement();}
 function select(i){
   index=i;const item=codes[i];$('code').src=item?.uri??demo[0].uri;$('code').style.opacity=item?'1':'.35';
   $('current').textContent=item?.name??'QR placement guide';$('counter').textContent=(item?i+1:0)+' / '+codes.length;
   $('prev').disabled=i<=0;$('next').disabled=i>=codes.length-1;
   const old=$('files').querySelector('.selected');if(old){old.classList.remove('selected');old.removeAttribute('aria-current');}
   const row=$('files').children[i];if(item && row){row.classList.add('selected');row.setAttribute('aria-current','true');}
+  placement();
 }
 function refresh(){
   $('mode').textContent=sample?'Sample project':'Your project';$('count').textContent=codes.length;
@@ -142,8 +148,8 @@ $('reset').onclick=reset;
 for(const id of ['x','y','size','range']) $(id).addEventListener(id==='range'?'input':'change',()=>{const n=$(id).valueAsNumber;if(Number.isFinite(n)){if(id==='x')x=n;else if(id==='y')y=n;else width=n;}placement();});
 let drag;
 $('qr').onpointerdown=e=>{if(busy||e.button!==0)return;e.preventDefault();$('qr').focus();drag={id:e.pointerId,resize:e.target===$('handle'),cx:e.clientX,cy:e.clientY,x,y,width};$('qr').setPointerCapture(e.pointerId);};
-$('qr').onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const scale=artwork.w/$('board').getBoundingClientRect().width, dx=(e.clientX-drag.cx)*scale,dy=(e.clientY-drag.cy)*scale;
-  if(drag.resize)width=Math.min(artwork.w-x,artwork.h-y,drag.width+(Math.abs(dx)>Math.abs(dy)?dx:dy));else{x=drag.x+dx;y=drag.y+dy;}placement();};
+$('qr').onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const scale=artwork.w/$('board').getBoundingClientRect().width, dx=(e.clientX-drag.cx)*scale,dy=(e.clientY-drag.cy)*scale,ratio=qrRatio();
+  if(drag.resize)width=Math.min(artwork.w-x,(artwork.h-y)/ratio,drag.width+(Math.abs(dx)>Math.abs(dy)?dx:dy));else{x=drag.x+dx;y=drag.y+dy;}placement();};
 $('qr').onlostpointercapture=()=>{drag=null;};
 $('qr').onkeydown=e=>{const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},delta=keys[e.key];if(!delta||busy)return;e.preventDefault();x+=delta[0]*(e.shiftKey?10:1);y+=delta[1]*(e.shiftKey?10:1);placement();};
 function lock(yes){busy=yes;document.querySelector('main .layout').inert=yes;$('export').disabled=yes;}
@@ -176,8 +182,8 @@ async function readQR(file) {
     throw Error('Choose PNG or SVG QR codes.');
   }
   const uri = await fileURI(new Blob([file],{type:mime}));
-  await imageSize(uri);
-  return {name:file.name,uri};
+  const [w,h] = await imageSize(uri);
+  return {name:file.name,uri,w:w||1,h:h||1};
 }
 async function loadInputs(kind,selection){
   const files=Array.from(selection);if(!files.length||busy)return;lock(true);
@@ -208,9 +214,9 @@ async function loadInputs(kind,selection){
 }
 for(const id of ['template','batch']){const input=$(id),drop=document.querySelector('.drop[for="'+id+'"]');input.onchange=()=>loadInputs(id,input.files);
   drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');loadInputs(id,e.dataTransfer.files);};}
-function makeParts(art,left,top,side){
+function makeParts(art,left,top,sideW,sideH=sideW){
   const root='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+art.printW+'" height="'+art.printH+'" viewBox="0 0 '+art.w+' '+art.h+'">';
-  return [utf8.encode(root+'<image width="'+art.w+'" height="'+art.h+'" preserveAspectRatio="none" xlink:href="'+art.uri+'"/><image x="'+left+'" y="'+top+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid meet" xlink:href="'),utf8.encode('"/></svg>')];
+  return [utf8.encode(root+'<image width="'+art.w+'" height="'+art.h+'" preserveAspectRatio="none" xlink:href="'+art.uri+'"/><image x="'+left+'" y="'+top+'" width="'+sideW+'" height="'+sideH+'" preserveAspectRatio="xMidYMid meet" xlink:href="'),utf8.encode('"/></svg>')];
 }
 let exportFolder = null;
 function canPickHere() {
@@ -336,7 +342,7 @@ async function exportBatch(folder,individual,zipName,pickedFile,directPDF=false)
  const raster=formats.some(f=>f!=='svg');if(raster&&(rw>16384||rh>16384||rw*rh>64000000))throw Error('Image dimensions are too large. Select a lower resolution.');
  const base=raster?await loadImage(artwork.uri||$('art').src):null;
  if(!artwork.uri)artwork.uri=$('art').src;
- const [start,end]=makeParts(artwork,x,y,width),chunks=[],names=new Set();let buffered=0;
+ const chunks=[],names=new Set();let buffered=0;
  const save=async(name,blob)=>{if(folder){pendingFile=await newOutputFile(folder,name);writer=await pendingFile.handle.createWritable();await writer.write(blob);await writer.close();writer=null;pendingFile=null;}else downloadBlob(blob,name);};
  let zip=null;if(!individual&&!directPDF){if(folder)pendingFile=await newOutputFile(folder,zipName);if(pendingFile)writer=await pendingFile.handle.createWritable();zip=new CardZip(async blob=>{if(writer)await writer.write(blob);else{buffered+=blob.size;if(buffered>640*1024*1024)throw Error('Download exceeds memory limit. Use a smaller batch.');chunks.push(blob);}});}
  const emit=async(name,blob)=>{if(zip)await zip.add(name,[new Uint8Array(await blob.arrayBuffer())]);else await save(name,blob);};
@@ -344,8 +350,8 @@ async function exportBatch(folder,individual,zipName,pickedFile,directPDF=false)
  for(const code of codes){
  $('exportlabel').textContent='Exporting '+(completed+1)+' / '+codes.length;status($('exportlabel').textContent,true);
  const stem=distinctName(code.name,names).slice(0,-4);
- if(formats.includes('svg'))await emit((zip?'SVG/':'')+stem+'.svg',new Blob([start,utf8.encode(code.uri),end],{type:svgType}));
- if(raster){const canvas=document.createElement('canvas');canvas.width=rw;canvas.height=rh;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable.');ctx.scale(rw/artwork.w,rh/artwork.h);ctx.drawImage(base,0,0,artwork.w,artwork.h);const qr=await loadImage(code.uri);ctx.imageSmoothingEnabled=false;ctx.drawImage(qr,x,y,width,width);
+ if(formats.includes('svg')){const [start,end]=makeParts(artwork,x,y,width,qrHeight(code,width));await emit((zip?'SVG/':'')+stem+'.svg',new Blob([start,utf8.encode(code.uri),end],{type:svgType}));}
+ if(raster){const canvas=document.createElement('canvas');canvas.width=rw;canvas.height=rh;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable.');ctx.scale(rw/artwork.w,rh/artwork.h);ctx.drawImage(base,0,0,artwork.w,artwork.h);const qr=await loadImage(code.uri);const qh=qr.naturalWidth>0&&qr.naturalHeight>0?width*(qr.naturalHeight/qr.naturalWidth):width;ctx.imageSmoothingEnabled=false;ctx.drawImage(qr,x,y,width,qh);
  if(formats.includes('png'))await emit((zip?'PNG/':'')+stem+'.png',await canvasBlob(canvas,'image/png'));
  if(pdf||formats.includes('jpg')||formats.includes('jpeg')){ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,artwork.w,artwork.h);const jpeg=await canvasBlob(canvas,'image/jpeg');if(pdf)pdf.add(new Uint8Array(await jpeg.arrayBuffer()),rw,rh);for(const ext of ['jpg','jpeg'])if(formats.includes(ext))await emit((zip?ext.toUpperCase()+'/':'')+stem+'.'+ext,jpeg);}
  canvas.width=canvas.height=0;}
