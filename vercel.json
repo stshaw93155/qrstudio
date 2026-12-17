@@ -1,3 +1,4 @@
 {
-  "outputDirectory": "."
+  "buildCommand": "npm run build",
+  "outputDirectory": "public"
 }
