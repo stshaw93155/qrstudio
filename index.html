@@ -70,7 +70,10 @@
         <section class="panel queue">
           <div class="head">
             <h2>QR queue <span class="count" id="count">3</span></h2>
-            <span class="meta">Filename order</span>
+            <div class="head-pills">
+              <span class="meta">Filename order</span>
+              <button type="button" class="link" id="clear-queue">Clear</button>
+            </div>
           </div>
           <div id="files" class="list" aria-label="QR files"></div>
         </section>
@@ -98,16 +101,64 @@
           </label>
           <input class="pick" id="template" type="file" accept=".svg,.png,.jpg,.jpeg,.webp">
 
-          <label class="title" for="batch">QR codes</label>
-          <label class="drop" for="batch">
-            <span class="ico gridicon">⊞</span>
-            <span>
-              <strong id="batchname">Choose PNG or SVG files</strong>
-              <small>Select all codes together</small>
-            </span>
-            <span class="plus">+</span>
-          </label>
-          <input class="pick" id="batch" type="file" multiple accept=".png,.svg,image/png,image/svg+xml">
+          <div class="qr-source-head">
+            <span class="title" style="margin:0">QR codes</span>
+            <div class="seg-tabs" role="tablist" aria-label="QR code source">
+              <button type="button" role="tab" id="tab-upload" class="seg-tab active" aria-selected="true">Upload files</button>
+              <button type="button" role="tab" id="tab-generate" class="seg-tab" aria-selected="false">Generate QR</button>
+            </div>
+          </div>
+
+          <div id="pane-upload">
+            <label class="drop" for="batch">
+              <span class="ico gridicon">⊞</span>
+              <span>
+                <strong id="batchname">Choose PNG or SVG files</strong>
+                <small>Select all codes together</small>
+              </span>
+              <span class="plus">+</span>
+            </label>
+            <input class="pick" id="batch" type="file" multiple accept=".png,.svg,image/png,image/svg+xml">
+          </div>
+
+          <div id="pane-generate" class="gen-pane" hidden>
+            <label class="gen-label" for="gen-input">URLs or text <small>(one per line, or <code>name | content</code>)</small></label>
+            <textarea id="gen-input" rows="3" placeholder="https://distributedservices.tech&#10;vip-01 | https://example.com/vip-01"></textarea>
+
+            <div class="gen-grid">
+              <label>
+                Error correction
+                <select id="gen-ecc">
+                  <option value="L">L · 7%</option>
+                  <option value="M" selected>M · 15%</option>
+                  <option value="Q">Q · 25%</option>
+                  <option value="H">H · 30%</option>
+                </select>
+              </label>
+              <label>
+                Quiet zone
+                <input id="gen-margin" type="number" min="0" max="8" value="2">
+              </label>
+              <label>
+                QR color
+                <input id="gen-fg" type="color" value="#171717">
+              </label>
+              <label>
+                Background
+                <input id="gen-bg" type="color" value="#ffffff">
+              </label>
+            </div>
+
+            <label class="gen-check">
+              <input id="gen-transparent" type="checkbox">
+              Transparent background
+            </label>
+
+            <div class="gen-actions">
+              <button type="button" class="btn-secondary" id="gen-add">Add to queue</button>
+              <button type="button" class="btn-primary-sm" id="gen-replace">Replace queue</button>
+            </div>
+          </div>
         </section>
 
         <section>
@@ -136,6 +187,12 @@
             <span class="szbox"><input id="size" type="number" min="1" step="any" aria-label="QR width"><em>px</em></span>
           </label>
           <input type="range" id="range" min="1" aria-label="Adjust QR width">
+
+          <div class="align-bar" role="group" aria-label="Quick alignment">
+            <button type="button" class="link" id="align-cx" title="Center horizontally">Center X</button>
+            <button type="button" class="link" id="align-cy" title="Center vertically">Center Y</button>
+            <button type="button" class="link" id="align-center" title="Center both axes">Center Both</button>
+          </div>
         </section>
 
         <section class="export">
@@ -216,6 +273,7 @@
   <script type="application/json" id="project-data"></script>
   <script src="js/demo.js"></script>
   <script src="js/writers.js"></script>
+  <script src="js/qrgen.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
