@@ -540,138 +540,19 @@ function makeParts(art, left, top, sideW, sideH = sideW) {
         utf8.encode('"/></svg>')
     ];
 }
-let exportFolder = null;
-function canPickHere() {
-    if (typeof window.showDirectoryPicker !== 'function' || window.isSecureContext === false)
-        return false;
-    if (window.self === window.top)
-        return true;
-    try {
-        return window.top?.location.origin === window.location.origin && window.origin !== 'null';
-    }
-    catch {
-        return false;
-    }
-}
-let folderPickerAvailable = canPickHere();
-function showRecovery(message) {
-    $('folder-reason').textContent = message;
-    $('folder-help').hidden = false;
-}
 function updateExportControls() {
-    const individual = $('svg-format').checked;
-    const cards = codes.length + (codes.length === 1 ? ' card' : ' cards');
+    const direct = $('pdf-direct').checked;
     $('export').disabled =
-        busy ||
-            (!sample && !hasArt) ||
-            !codes.length ||
-            (individual && !folderPickerAvailable) ||
-            (!selectedFormats().length && !$('pdf-direct').checked);
-    $('exportlabel').textContent = $('pdf-direct').checked
-        ? 'Export combined PDF'
-        : individual
-            ? 'Export ' + cards + ' to folder'
-            : 'Export selected formats as ZIP';
-    $('folder-label').textContent = exportFolder ? 'Change export folder' : 'Choose export folder';
-    $('destination').textContent = exportFolder
-        ? 'Save to folder · ' + exportFolder.name
-        : individual
-            ? 'Choose a folder for the selected formats.'
-            : 'Default destination · Browser downloads';
-    $('pick-folder').disabled = !folderPickerAvailable;
-    $('svg-format').disabled = !folderPickerAvailable;
-    $('zip-fallback').disabled = busy || (!sample && !hasArt) || !codes.length;
-    $('offline-actions').hidden = window.location?.protocol === 'file:';
-    if (!folderPickerAvailable && !$('folder-reason').textContent) {
-        showRecovery('This view cannot open a folder picker. Download a ZIP, then extract the cards into your chosen folder.');
-    }
-}
-async function chooseFolder() {
-    const options = { id: 'cardpress-export', mode: 'readwrite' };
-    if (exportFolder)
-        options.startIn = exportFolder;
-    const directory = await window.showDirectoryPicker(options);
-    exportFolder = directory;
-    $('folder-help').hidden = true;
-    updateExportControls();
-    return directory;
+        busy || (!sample && !hasArt) || !codes.length || (!selectedFormats().length && !direct);
+    $('exportlabel').textContent = direct ? 'Export combined PDF' : 'Export selected formats as ZIP';
 }
 function exportError(error) {
     if (error?.name === 'AbortError')
         return 'Export cancelled.';
-    if (['SecurityError', 'NotAllowedError'].includes(error?.name)) {
-        if (error.name === 'SecurityError') {
-            exportFolder = null;
-            folderPickerAvailable = false;
-            $('svg-format').checked = false;
-            $('zip-format').checked = true;
-        }
-        const message = error.name === 'SecurityError'
-            ? 'This view blocked the folder picker. Download a ZIP here or continue with the offline project.'
-            : 'Write access was declined. Choose a different folder or download a ZIP and extract it.';
-        showRecovery(message);
-        return message;
-    }
     return error?.message || 'Could not save the export.';
 }
-$('pick-folder').onclick = async () => {
-    if (busy)
-        return;
-    lock(true);
-    try {
-        await chooseFolder();
-        setStatus('Export folder selected.');
-    }
-    catch (error) {
-        if (error?.name !== 'AbortError')
-            setStatus(exportError(error));
-    }
-    finally {
-        lock(false);
-        updateExportControls();
-    }
-};
-$('svg-format').onchange =
-    $('zip-format').onchange =
-        $('pdf-direct').onchange =
-            updateExportControls;
+$('zip-format').onchange = $('pdf-direct').onchange = updateExportControls;
 document.querySelectorAll('#file-formats input').forEach(el => (el.onchange = updateExportControls));
-async function newOutputFile(folder, name) {
-    const dot = name.lastIndexOf('.');
-    const stem = name.slice(0, dot);
-    const extension = name.slice(dot);
-    let candidate = name;
-    let suffix = 2;
-    while (true) {
-        try {
-            await folder.getFileHandle(candidate);
-        }
-        catch (error) {
-            if (error.name === 'NotFoundError')
-                break;
-            if (error.name !== 'TypeMismatchError')
-                throw error;
-        }
-        candidate = stem + '-' + suffix++ + extension;
-    }
-    const handle = await folder.getFileHandle(candidate, { create: true });
-    return { folder, name: candidate, handle };
-}
-async function discardIncomplete(file, writer) {
-    if (writer) {
-        try {
-            await writer.abort();
-        }
-        catch { }
-    }
-    if (file) {
-        try {
-            if ((await file.handle.getFile()).size === 0)
-                await file.folder.removeEntry(file.name);
-        }
-        catch { }
-    }
-}
 function pdfPageSize() {
     const dpi = Number($('print-dpi').value);
     if (!Number.isFinite(dpi) || dpi < 36 || dpi > 2400) {
@@ -728,9 +609,7 @@ function loadImage(src) {
 function canvasBlob(canvas, type) {
     return new Promise((resolve, reject) => canvas.toBlob(b => (b ? resolve(b) : reject(Error('Image encoding failed. Try a lower resolution.'))), type, 0.98));
 }
-async function exportBatch(folder, individual, zipName, _pickedFile, directPDF = false) {
-    let writer = null;
-    let pendingFile = null;
+async function exportBatch(zipName, directPDF = false) {
     let completed = 0;
     try {
         const formats = directPDF ? ['pdf'] : selectedFormats();
@@ -749,41 +628,20 @@ async function exportBatch(folder, individual, zipName, _pickedFile, directPDF =
         const chunks = [];
         const names = new Set();
         let buffered = 0;
-        const save = async (name, blob) => {
-            if (folder) {
-                pendingFile = await newOutputFile(folder, name);
-                writer = await pendingFile.handle.createWritable();
-                await writer.write(blob);
-                await writer.close();
-                writer = null;
-                pendingFile = null;
-            }
-            else {
-                downloadBlob(blob, name);
-            }
-        };
         let zip = null;
-        if (!individual && !directPDF) {
-            if (folder)
-                pendingFile = await newOutputFile(folder, zipName);
-            if (pendingFile)
-                writer = await pendingFile.handle.createWritable();
+        if (!directPDF) {
             zip = new CardZip(async (blob) => {
-                if (writer)
-                    await writer.write(blob);
-                else {
-                    buffered += blob.size;
-                    if (buffered > 640 * 1024 * 1024)
-                        throw Error('Download exceeds memory limit. Use a smaller batch.');
-                    chunks.push(blob);
-                }
+                buffered += blob.size;
+                if (buffered > 640 * 1024 * 1024)
+                    throw Error('Download exceeds memory limit. Use a smaller batch.');
+                chunks.push(blob);
             });
         }
         const emit = async (name, blob) => {
             if (zip)
                 await zip.add(name, [new Uint8Array(await blob.arrayBuffer())]);
             else
-                await save(name, blob);
+                downloadBlob(blob, name);
         };
         const page = pdfPageSize();
         const pdf = formats.includes('pdf') ? new CardPDF(page.w, page.h) : null;
@@ -833,40 +691,21 @@ async function exportBatch(folder, individual, zipName, _pickedFile, directPDF =
             await emit('qr-cards-combined.pdf', pdf.finish());
         if (zip) {
             await zip.finish();
-            if (writer) {
-                await writer.close();
-                writer = null;
-                pendingFile = null;
-            }
-            else {
-                downloadBlob(new Blob(chunks, { type: 'application/zip' }), zipName);
-            }
+            downloadBlob(new Blob(chunks, { type: 'application/zip' }), zipName);
         }
         setStatus(completed + ' cards exported in ' + formats.join(', ').toUpperCase() + '.');
     }
     catch (error) {
-        await discardIncomplete(pendingFile, writer);
-        setStatus(exportError(error) + (individual && completed ? ' Some completed files remain in the folder.' : ''), true);
+        setStatus(exportError(error), true);
     }
 }
-async function runExport(forceZip = false) {
+async function runExport() {
     if (busy || (!sample && !hasArt) || !codes.length)
         return;
     lock(true);
     try {
-        const individual = !forceZip && $('svg-format').checked;
-        const direct = !forceZip && $('pdf-direct').checked;
-        let folder = forceZip ? null : exportFolder;
-        if (individual && !folder)
-            folder = await chooseFolder();
-        if (folder && (await folder.requestPermission({ mode: 'readwrite' })) !== 'granted') {
-            throw new DOMException('Write access denied', 'NotAllowedError');
-        }
-        const run = () => exportBatch(folder, individual, 'qr-cards.zip', null, direct);
-        if (folder && navigator.locks)
-            await navigator.locks.request('cardpress-folder-export', run);
-        else
-            await run();
+        const direct = $('pdf-direct').checked;
+        await exportBatch('qr-cards.zip', direct);
     }
     catch (error) {
         setStatus(exportError(error));
@@ -877,50 +716,6 @@ async function runExport(forceZip = false) {
     }
 }
 $('export').onclick = () => runExport();
-$('zip-fallback').onclick = () => runExport(true);
-function bundleProject(template, project) {
-    const marker = '<script type="application/json" id="project-data">';
-    const at = template.indexOf(marker);
-    if (at < 0)
-        throw Error('Could not load the offline editor.');
-    const split = at + marker.length;
-    const json = JSON.stringify(project).replace(/</g, '\\u003c');
-    return new Blob([template.slice(0, split), json, template.slice(template.indexOf('</' + 'script>', split))], {
-        type: 'text/html'
-    });
-}
-$('offline-project').onclick = async () => {
-    if (busy)
-        return;
-    lock(true);
-    try {
-        const template = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const project = {
-            artwork,
-            codes,
-            sample,
-            hasArt,
-            x,
-            y,
-            width,
-            index,
-            paperSize: $('paper-size').value,
-            printDpi: $('print-dpi').value,
-            artworkName: $('artname').textContent,
-            batchName: $('batchname').textContent
-        };
-        const blob = bundleProject(template, project);
-        downloadBlob(blob, 'QR-Card-Project.html');
-        setStatus('Open the downloaded project in desktop Chrome or Edge, then choose your export folder.');
-    }
-    catch (error) {
-        setStatus(error.message);
-    }
-    finally {
-        lock(false);
-        updateExportControls();
-    }
-};
 function restoreProject() {
     const data = $('project-data').textContent?.trim();
     if (!data)
@@ -944,8 +739,6 @@ function restoreProject() {
         $('art').removeAttribute('src');
         $('art').setAttribute('alt', 'Upload your card artwork');
     }
-    if (folderPickerAvailable)
-        $('svg-format').checked = true;
 }
 $('art').src = SAMPLE_ARTWORK_URI;
 restoreProject();
