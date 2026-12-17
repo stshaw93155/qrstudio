@@ -473,25 +473,7 @@ for (const id of ['template', 'batch'] as const) {
   };
 }
 
-// QR Source Tabs & Built-in Generator
-const tabUpload = $<HTMLButtonElement>('tab-upload');
-const tabGenerate = $<HTMLButtonElement>('tab-generate');
-const paneUpload = $('pane-upload');
-const paneGenerate = $('pane-generate');
-
-function setQrTab(mode: 'upload' | 'generate'): void {
-  const isGen = mode === 'generate';
-  tabUpload.classList.toggle('active', !isGen);
-  tabGenerate.classList.toggle('active', isGen);
-  tabUpload.setAttribute('aria-selected', String(!isGen));
-  tabGenerate.setAttribute('aria-selected', String(isGen));
-  paneUpload.hidden = isGen;
-  paneGenerate.hidden = !isGen;
-}
-
-tabUpload.onclick = () => setQrTab('upload');
-tabGenerate.onclick = () => setQrTab('generate');
-
+// Built-in QR Generator
 const qrTransparent = $<HTMLInputElement>('gen-transparent');
 const qrBg = $<HTMLInputElement>('gen-bg');
 qrTransparent.onchange = () => {

@@ -786,38 +786,25 @@ h2 {
   margin-top: 12px;
 }
 
-/* QR Source Tabs & Generator */
-.qr-source-head {
+/* QR Generator Divider */
+.or-divider {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 16px 0 8px;
-}
-
-.seg-tabs {
-  display: inline-flex;
-  background: var(--redsand);
-  border: 1px solid var(--redrock);
-  border-radius: 999px;
-  padding: 2px;
-  gap: 2px;
-}
-
-.seg-tab {
-  border: 0;
-  background: transparent;
-  color: var(--earth);
-  font-size: 11px;
+  gap: 10px;
+  margin: 16px 0 12px;
+  font-size: 10px;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  transition: background 0.14s ease, color 0.14s ease;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
 }
 
-.seg-tab.active {
-  background: var(--dark);
-  color: var(--white);
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--redrock);
 }
 
 .gen-pane {

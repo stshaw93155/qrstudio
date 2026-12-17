@@ -101,27 +101,20 @@
           </label>
           <input class="pick" id="template" type="file" accept=".svg,.png,.jpg,.jpeg,.webp">
 
-          <div class="qr-source-head">
-            <span class="title" style="margin:0">QR codes</span>
-            <div class="seg-tabs" role="tablist" aria-label="QR code source">
-              <button type="button" role="tab" id="tab-upload" class="seg-tab active" aria-selected="true">Upload files</button>
-              <button type="button" role="tab" id="tab-generate" class="seg-tab" aria-selected="false">Generate QR</button>
-            </div>
-          </div>
+          <label class="title" for="batch">QR codes</label>
+          <label class="drop" for="batch">
+            <span class="ico gridicon">⊞</span>
+            <span>
+              <strong id="batchname">Choose PNG or SVG files</strong>
+              <small>Select all codes together</small>
+            </span>
+            <span class="plus">+</span>
+          </label>
+          <input class="pick" id="batch" type="file" multiple accept=".png,.svg,image/png,image/svg+xml">
 
-          <div id="pane-upload">
-            <label class="drop" for="batch">
-              <span class="ico gridicon">⊞</span>
-              <span>
-                <strong id="batchname">Choose PNG or SVG files</strong>
-                <small>Select all codes together</small>
-              </span>
-              <span class="plus">+</span>
-            </label>
-            <input class="pick" id="batch" type="file" multiple accept=".png,.svg,image/png,image/svg+xml">
-          </div>
+          <div class="or-divider"><span>or generate QR codes</span></div>
 
-          <div id="pane-generate" class="gen-pane" hidden>
+          <div id="pane-generate" class="gen-pane">
             <label class="gen-label" for="gen-input">URLs or text <small>(one per line, or <code>name | content</code>)</small></label>
             <textarea id="gen-input" rows="3" placeholder="https://distributedservices.tech&#10;vip-01 | https://example.com/vip-01"></textarea>
 

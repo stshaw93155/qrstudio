@@ -429,22 +429,7 @@ for (const id of ['template', 'batch']) {
         loadInputs(id, e.dataTransfer?.files ?? null);
     };
 }
-// QR Source Tabs & Built-in Generator
-const tabUpload = $('tab-upload');
-const tabGenerate = $('tab-generate');
-const paneUpload = $('pane-upload');
-const paneGenerate = $('pane-generate');
-function setQrTab(mode) {
-    const isGen = mode === 'generate';
-    tabUpload.classList.toggle('active', !isGen);
-    tabGenerate.classList.toggle('active', isGen);
-    tabUpload.setAttribute('aria-selected', String(!isGen));
-    tabGenerate.setAttribute('aria-selected', String(isGen));
-    paneUpload.hidden = isGen;
-    paneGenerate.hidden = !isGen;
-}
-tabUpload.onclick = () => setQrTab('upload');
-tabGenerate.onclick = () => setQrTab('generate');
+// Built-in QR Generator
 const qrTransparent = $('gen-transparent');
 const qrBg = $('gen-bg');
 qrTransparent.onchange = () => {
